@@ -1,0 +1,15 @@
+bin/
+obj/
+.dotnet_home/
+.dotnet10/
+.dotnet-install.ps1
+.docker-config/
+.vs/
+**/*.csproj.user
+src/ElectricityData.Api/storage/
+*.db
+*.db-shm
+*.db-wal
+*.rar
+TestResults/
+electricity-design.db

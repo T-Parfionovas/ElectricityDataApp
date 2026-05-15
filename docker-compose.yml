@@ -1,0 +1,16 @@
+services:
+  electricity-api:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - electricity-data:/app/data
+    environment:
+      ConnectionStrings__Electricity: "Data Source=/app/data/electricity.db"
+      Authentication__Basic__UserName: "test"
+      Authentication__Basic__Password: "test123"
+      ElectricityImport__RunOnStartup: "true"
+      ElectricityImport__LastMonths: "4"
+
+volumes:
+  electricity-data:

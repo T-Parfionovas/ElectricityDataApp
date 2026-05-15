@@ -1,0 +1,27 @@
+﻿Restore the pinned EF Core CLI tool:
+
+  dotnet tool restore
+
+List migrations:
+
+  dotnet ef migrations list --project src\ElectricityData.Infrastructure --startup-project src\ElectricityData.Infrastructure
+
+Check pending model changes:
+
+  dotnet ef migrations has-pending-model-changes --project src\ElectricityData.Infrastructure --startup-project src\ElectricityData.Infrastructure
+
+Add a new migration:
+
+  dotnet ef migrations add MigrationName --project src\ElectricityData.Infrastructure --startup-project src\ElectricityData.Infrastructure --output-dir Persistence\Migrations
+
+Remove the last unapplied migration:
+
+  dotnet ef migrations remove --project src\ElectricityData.Infrastructure --startup-project src\ElectricityData.Infrastructure
+
+Apply migrations to the design-time local SQLite database:
+
+  dotnet ef database update --project src\ElectricityData.Infrastructure --startup-project src\ElectricityData.Infrastructure
+
+Generate an idempotent SQL script for deployment/review:
+
+  dotnet ef migrations script --idempotent --project src\ElectricityData.Infrastructure --startup-project src\ElectricityData.Infrastructure --output artifacts\electricity-migrations.sql
